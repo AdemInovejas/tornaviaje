@@ -1,0 +1,251 @@
+{
+ "clim": {
+  "file": "clim.bin",
+  "dtype": "int8",
+  "scale": 0.125,
+  "units": "m/s",
+  "layout": "[12 months][u,v][nlat rows, north to south][nlon cols, west to east]",
+  "grid": {
+   "lon0": 0,
+   "dlon": 1.875,
+   "nlon": 192,
+   "lat0": 88.57,
+   "dlat": -1.90473,
+   "nlat": 94,
+   "wrap": true
+  },
+  "note": "Vector mean 1991-2020, so its speed is lower than the typical wind speed where winds are variable (westerlies). Month k is centred on the middle of calendar month k.",
+  "source": "NCEP/NCAR Reanalysis 1 monthly long-term mean 10 m wind, NOAA Physical Sciences Laboratory, Boulder, Colorado, USA",
+  "url": "https://downloads.psl.noaa.gov/Datasets/ncep.reanalysis.derived/surface_gauss/uwnd.10m.mon.ltm.1991-2020.nc",
+  "licence": "Public domain (US government work); NOAA PSL asks for acknowledgement",
+  "cite": "Kalnay et al. 1996, Bull. Amer. Meteor. Soc. 77, 437-470",
+  "accessed": "2026-12-24"
+ },
+ "land": {
+  "file": "land.bin",
+  "dtype": "bits, MSB first",
+  "layout": "[720 rows, north to south][180 bytes = 1440 cols from 0E], 1 = land",
+  "grid": {
+   "lon0": 0.125,
+   "dlon": 0.25,
+   "nlon": 1440,
+   "lat0": 89.875,
+   "dlat": -0.25,
+   "nlat": 720,
+   "wrap": true
+  },
+  "note": "Land when more than half the cell is land. Landmasses under 1500 km2 are ignored so small islands are not walls. The cells listed in opened were cleared by hand rule so straits and harbours that were really used stay passable.",
+  "opened": {
+   "Cebu - Camotes Sea - Samar Sea - San Bernardino Strait - Pacific": [
+    [
+     123.875,
+     10.375
+    ]
+   ],
+   "Cebu - Canigao Channel - Surigao Strait - Leyte Gulf - Pacific": [
+    [
+     124.375,
+     10.125
+    ]
+   ],
+   "Cebu - Bohol Strait - Bohol Sea": [
+    [
+     123.625,
+     10.125
+    ]
+   ],
+   "Manila Bay": [
+    [
+     120.875,
+     14.375
+    ]
+   ],
+   "Acapulco": [
+    [
+     260.125,
+     16.875
+    ]
+   ],
+   "Monterey": [
+    [
+     238.125,
+     36.625
+    ]
+   ],
+   "Uraga": [
+    [
+     139.875,
+     35.125
+    ]
+   ]
+  },
+  "source": "Natural Earth 1:10m land",
+  "url": "https://naciscdn.org/naturalearth/10m/physical/ne_10m_land.zip",
+  "licence": "Public domain",
+  "accessed": "2026-12-24"
+ },
+ "coast": {
+  "file": "coast.json",
+  "format": "rings[i] is a closed ring, delta coded: [lon0,lat0,dlon,dlat,...] / scale = degrees. lon is continuous within a ring, so it may be < 0 or > 360; Antarctica runs once around the pole. holes = indices of rings that are water (Caspian Sea). Sorted by area, largest first.",
+  "source": "Natural Earth 1:10m land",
+  "url": "https://naciscdn.org/naturalearth/10m/physical/ne_10m_land.zip",
+  "licence": "Public domain",
+  "accessed": "2026-12-24"
+ },
+ "daily": {
+  "file": "daily.bin",
+  "dtype": "int8",
+  "scale": 0.25,
+  "units": "m/s",
+  "start": "2012-01-01",
+  "days": 731,
+  "centre": 0.375,
+  "years": [
+   2012,
+   2013
+  ],
+  "layout": "[days][u,v][nlat rows, north to south][nlon cols, west to east]",
+  "grid": {
+   "lon0": 99.375,
+   "dlon": 1.875,
+   "nlon": 104,
+   "lat0": 63.8079,
+   "dlat": -1.90476,
+   "nlat": 48,
+   "wrap": false
+  },
+  "encoding": "Direction of the daily vector mean, length = daily mean of the four 6-hourly speeds. Value k applies at day k + centre. Between two days the reader takes the direction of the linearly blended vector and the linearly blended speed (stretch capped at 3x).",
+  "clippedValues": 0,
+  "bias": {
+   "one 00Z snapshot per day": {
+    "North Pacific 5-50N 125-250E": {
+     "speedBiasPct": -5.31,
+     "vectorRmse": 2.63,
+     "meanSpeed": 6.54,
+     "trueMeanSpeed": 6.91
+    },
+    "trades 8-20N": {
+     "speedBiasPct": -1.67,
+     "vectorRmse": 1.63,
+     "meanSpeed": 6.49,
+     "trueMeanSpeed": 6.6
+    },
+    "westerlies 32-45N": {
+     "speedBiasPct": -9.4,
+     "vectorRmse": 3.72,
+     "meanSpeed": 7.04,
+     "trueMeanSpeed": 7.77
+    }
+   },
+   "daily vector mean": {
+    "North Pacific 5-50N 125-250E": {
+     "speedBiasPct": -9.15,
+     "vectorRmse": 2.4,
+     "meanSpeed": 6.28,
+     "trueMeanSpeed": 6.91
+    },
+    "trades 8-20N": {
+     "speedBiasPct": -3.21,
+     "vectorRmse": 1.37,
+     "meanSpeed": 6.39,
+     "trueMeanSpeed": 6.6
+    },
+    "westerlies 32-45N": {
+     "speedBiasPct": -15.59,
+     "vectorRmse": 3.47,
+     "meanSpeed": 6.56,
+     "trueMeanSpeed": 7.77
+    }
+   },
+   "daily mean direction and mean speed": {
+    "North Pacific 5-50N 125-250E": {
+     "speedBiasPct": -4.76,
+     "vectorRmse": 2.42,
+     "meanSpeed": 6.58,
+     "trueMeanSpeed": 6.91
+    },
+    "trades 8-20N": {
+     "speedBiasPct": -1.25,
+     "vectorRmse": 1.39,
+     "meanSpeed": 6.52,
+     "trueMeanSpeed": 6.6
+    },
+    "westerlies 32-45N": {
+     "speedBiasPct": -8.45,
+     "vectorRmse": 3.51,
+     "meanSpeed": 7.11,
+     "trueMeanSpeed": 7.77
+    }
+   },
+   "same, and speed interpolated as speed (shipped)": {
+    "North Pacific 5-50N 125-250E": {
+     "speedBiasPct": -0.22,
+     "vectorRmse": 2.49,
+     "meanSpeed": 6.89,
+     "trueMeanSpeed": 6.91
+    },
+    "trades 8-20N": {
+     "speedBiasPct": -0.02,
+     "vectorRmse": 1.41,
+     "meanSpeed": 6.6,
+     "trueMeanSpeed": 6.6
+    },
+    "westerlies 32-45N": {
+     "speedBiasPct": -0.44,
+     "vectorRmse": 3.64,
+     "meanSpeed": 7.73,
+     "trueMeanSpeed": 7.77
+    }
+   }
+  },
+  "biasNote": "Each option was interpolated in time and compared with every 6-hourly source field, ocean cells only, area weighted.",
+  "whyTheseYears": "Closest to ENSO-neutral of the modern pairs that start neutral: the CPC Oceanic Nino Index is within 0.5 C of zero from March 2012 to December 2013 (January and February 2012 are the tail of a weak La Nina, -0.71 and -0.56).",
+  "enso": {
+   "source": "NOAA Climate Prediction Center ONI",
+   "url": "https://www.cpc.ncep.noaa.gov/data/indices/oni.ascii.txt",
+   "accessed": "2026-12-24"
+  },
+  "caveat": "Real weather of 2012-2013, not of 1565. 1.9 degree reanalysis smooths typhoons, squalls, coastal and strait winds.",
+  "source": "NCEP/NCAR Reanalysis 1, 4x daily 10 m wind, NOAA Physical Sciences Laboratory, Boulder, Colorado, USA",
+  "url": "https://downloads.psl.noaa.gov/Datasets/ncep.reanalysis/surface_gauss/",
+  "licence": "Public domain (US government work); NOAA PSL asks for acknowledgement",
+  "cite": "Kalnay et al. 1996, Bull. Amer. Meteor. Soc. 77, 437-470",
+  "accessed": "2026-12-24"
+ },
+ "current": {
+  "file": "current.bin",
+  "dtype": "int8",
+  "scale": 0.0125,
+  "units": "m/s",
+  "layout": "[12 months][u,v][nlat rows, north to south][nlon cols, west to east]",
+  "grid": {
+   "lon0": 100,
+   "dlon": 1,
+   "nlon": 193,
+   "lat0": 64,
+   "dlat": -1,
+   "nlat": 90,
+   "wrap": false
+  },
+  "note": "Total current of the top 30 m (geostrophic + Ekman + buoyancy) from 115 five-day fields, 2011-12-06 to 2014-09-26: the same years as the wind record, not a long climatology. Mean + annual + semiannual harmonics, averaged to 1 degree, so eddies are gone and narrow jets such as the Kuroshio are wider and slower than in life. Up to 3 cells at the coast are extrapolated and faded. In the shallow Indonesian seas (10S-6N, west of 135E), where OSCAR is unreliable, speed is capped at 0.6 m/s.",
+  "source": "OSCAR third-degree surface currents (Earth & Space Research), served by NOAA CoastWatch ERDDAP",
+  "url": "https://coastwatch.pfeg.noaa.gov/erddap/griddap/jplOscar.html",
+  "licence": "Free to use and redistribute, not for legal use, no warranty (dataset licence text)",
+  "cite": "Bonjean & Lagerloef 2002, J. Phys. Oceanogr. 32, 2938-2954",
+  "accessed": "2026-12-24"
+ },
+ "relief": {
+  "file": "relief.webp",
+  "width": 2048,
+  "height": 1024,
+  "lon0": 0,
+  "lat0": 90,
+  "sea": 128,
+  "encoding": "Grey, R=G=B. 128 = sea level; height_m = 6000*((x-128)/127)^2; depth_m = 8000*((128-x)/128)^2. Lossy: use coast.json, not this, for the shoreline.",
+  "source": "ETOPO 2022 60 arc-second global relief (ice surface), NOAA NCEI, every 4th point (70-90N from the 15 arc-second grid, every 16th point)",
+  "url": "https://oceanwatch.pifsc.noaa.gov/erddap/griddap/ETOPO_2022_v1_60s.html",
+  "licence": "Public domain (US government work)",
+  "cite": "NOAA NCEI 2022, doi:10.25921/fd45-gt74",
+  "accessed": "2026-12-24"
+ }
+}

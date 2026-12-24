@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Tornaviaje: the way back</title>
+<meta name="claude:search" content="Tornaviaje, Manila galleon, Pacific, Urdaneta, 1565, Cebu, Acapulco, sailing simulator, porcelain globe, Filipino sailors, portfolio">
+<meta name="description" content="For 44 years, ships could cross the Pacific to Asia and none is known to have sailed back. Try it yourself, in real wind.">
+<meta name="theme-color" content="#F3F6F8">
+<link rel="icon" href="./favicon.svg" type="image/svg+xml">
+<meta property="og:title" content="Tornaviaje: the way back">
+<meta property="og:description" content="For 44 years no ship is known to have sailed back across the Pacific. Try it yourself, in real wind.">
+<meta property="og:image" content="https://ademinovejas.github.io/tornaviaje/social.jpg">
+<meta property="og:url" content="https://ademinovejas.github.io/tornaviaje/">
+<link rel="canonical" href="https://ademinovejas.github.io/tornaviaje/">
+<meta name="twitter:card" content="summary_large_image">
+  <script type="module" crossorigin src="./assets/index-C1SCmygn.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-CIoF2XNE.css">
+</head>
+<body>
+<canvas id="globe" aria-hidden="true"></canvas>
+<div id="labels" aria-hidden="true"></div>
+<div id="veil" aria-hidden="true"></div>
+
+<header id="bar">
+  <a class="mark" href="#top">Tornaviaje</a>
+  <nav aria-label="Sections">
+    <a href="#yours">Sail it</a><a href="#solver">The way back</a><a href="#test">The test</a><a href="#chart">Chart room</a>
+  </nav>
+  <button id="sound" type="button" aria-pressed="false">Sound off</button>
+</header>
+
+<main id="top">
+<section class="beat hero" data-beat="hero">
+  <div class="hero-in">
+    <h1>Tornaviaje</h1>
+    <p class="gloss"><i lang="es">Spanish.</i> The voyage back.</p>
+    <p class="lede">For 44 years, ships could cross the Pacific to Asia. None is known to have sailed back.</p>
+    <p class="cue" id="cue">Mixing the wind</p>
+  </div>
+</section>
+
+<section class="beat" data-beat="easy" id="easy">
+  <div class="step"><h2>Getting there was the easy part.</h2>
+    <p>Leave Mexico in late autumn and the trade wind stands behind you. It blows west, day and night, almost all the way. You hardly touch the sails.</p></div>
+  <div class="step"><p>This ship is sailing through real wind, rebuilt day by day from weather records. It takes <b data-out="easy-days">some weeks</b> to reach the Philippines. Legazpi’s fleet, which left in 1564, took 84 days, with a stop at Guam.</p>
+    <p>The brushwork is the average wind of the month. Follow the strokes: along the tropics, nearly all of them point the wrong way for coming back.</p></div>
+</section>
+
+<section class="beat play" data-beat="yours" id="yours">
+  <div class="step stage">
+    <div class="panel" id="yours-panel">
+      <h2>Now get back.</h2>
+      <p id="yours-text">You are in Cebu. It is the first of June, 1565. The Spanish took this harbour by force five weeks ago. Now they need a way back to Mexico, and no ship is known to have found one.</p>
+      <p class="hint" id="yours-hint">Drag the red ship to draw your course.</p>
+      <div class="samples" id="yours-samples"><button type="button" data-course="1">Due east</button><button type="button" data-course="2">By the south</button><button type="button" data-course="3" hidden>By the north</button></div>
+      <div class="log" id="yours-log" hidden>
+        <div class="day"><span id="yours-day">0</span><small>days out</small></div>
+        <dl><div><dt>Latitude</dt><dd id="yours-lat"></dd></div><div><dt>Wind</dt><dd id="yours-wind"></dd></div><div><dt>To Acapulco</dt><dd id="yours-left"></dd></div></dl>
+      </div>
+      <div class="acts"><button id="yours-again" type="button" hidden>Try another course</button><a class="go" href="#cracks" id="yours-on">Skip ahead</a></div>
+      <p class="sr" id="yours-live" aria-live="polite"></p>
+    </div>
+    <div class="pad" id="yours-pad" tabindex="0" role="application" aria-label="Globe. Draw a course from Cebu to Acapulco, or press 1 for due east or 2 for the south. After a first voyage, 3 goes by the north."></div>
+    <div id="yours-ship" aria-hidden="true"></div>
+  </div>
+</section>
+
+<section class="beat" data-beat="cracks" id="cracks">
+  <div class="step"><h2>Five times they tried.</h2><p>Between 1522 and 1545, five voyages set out from Asia to cross back to the Americas. One left from the Philippines, four from the Moluccas, just to the south. None got through.</p></div>
+  <div id="cracks-steps"></div>
+</section>
+
+<section class="beat" data-beat="fleet" id="fleet">
+  <div class="step"><h2>Ten thousand captains.</h2><p>All of them leave Cebu on the same morning. Each has a different plan, drawn at random. None of them knows anything.</p></div>
+  <div class="step tall"><div class="count"><div><b data-out="fleet-day">0</b><span>days out</span></div><div><b data-out="fleet-home">0</b><span>in Mexico</span></div><div><b data-out="fleet-lost">0</b><span>run aground</span></div><div><b data-out="fleet-dry">0</b><span>out of water</span></div><div id="fleet-off" hidden><b data-out="fleet-off">0</b><span>off the chart</span></div></div></div>
+  <div class="step"><h3 data-out="fleet-head">Look at who got there.</h3><p data-out="fleet-text">The captains are still at sea.</p><figure><div id="fleet-fig"></div><figcaption>How far north each captain went.</figcaption></figure></div>
+</section>
+
+<section class="beat" data-beat="solver" id="solver">
+  <div class="step"><h2>Every place a ship could reach.</h2><p>Start at Cebu. Mark everywhere a ship could be after one day, then after two, until the mark touches Mexico.</p>
+  <p class="quiet">The program is given the wind, the currents and the limits of the ship. It is not told the route, or that anyone ever found one.</p></div>
+  <div class="step tall sweep"><p class="bigday"><span data-out="solve-day">0</span><small>days</small></p><p data-out="solve-note"></p></div>
+  <div class="step tall goldstep"><h2 data-out="solve-head">There.</h2><p data-out="solve-text"></p><p class="fine late" id="solve-how" data-out="solve-how"></p></div>
+</section>
+
+<section class="beat" data-beat="men" id="men">
+  <div class="step"><h2>In 1565, two ships found it.</h2><p id="men-1"></p></div>
+  <div class="step"><p id="men-2"></p></div>
+  <div class="step"><p id="men-3"></p></div>
+</section>
+
+<section class="beat" data-beat="after" id="after">
+  <div class="step"><h2>For 250 years, the ships went round.</h2><p id="after-1"></p></div>
+  <div class="step"><p id="after-2"></p></div>
+</section>
+
+<section class="flat" data-beat="test" id="test"></section>
+
+<section class="beat play" data-beat="chart" id="chart"></section>
+
+<section class="beat play" data-beat="end" id="end">
+  <div class="step stage"><div class="panel" id="end-panel">
+    <h2>The voyage back.</h2>
+    <p>In 1618 the <i>Espíritu Santo</i> carried 75 Filipino sailors to Acapulco. At most five went back.</p>
+    <p class="late" id="end-turn">The Spanish called this crossing the <i lang="es">tornaviaje</i>, the return. For at least seventy of those sailors, it was the way out.</p>
+    <p class="ends late" id="end-links"><a href="#yours">Sail it again</a><a href="#method">How we know</a></p>
+  </div></div>
+</section>
+
+<section class="flat" data-beat="method" id="method"></section>
+</main>
+</body>
+</html>
